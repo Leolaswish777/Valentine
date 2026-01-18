@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <link rel="icon" type="image/png" href="1.JPG">
+  <title>unclick+</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #550000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Tahoma";
+      font-style: normal;
+      color: #cc72f6;
+      cursor: pointer;
+      padding: 20px;
+    }
+
+    .container {
+      text-align: center;
+      width: 100%;
+      max-width: 500px;
+      padding: 24px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    p {
+      margin-top: 10px;
+      opacity: 0.6;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+
+<body onclick="changeVibe()">
+  <div class="container">
+  <img id="vibeImage" src="1.jpeg" alt="vibe image" />
+  <h1 id="phrase">FELIZ DÍA MI AMORCITO PRECIOSOOO <3 </h1>
+</div>
+
+
+<script>
+  const phrases = [
+    "LAVA UUUU MY SWEETHEART",
+    "Lo que siento cuando te tengo enfrente, simplemente es tan difícil de explicar.\nEres tan increíble, solo quiero que lo recuerdes siempre",
+    "Eres el fruto humano\n\ny el fruto divino \n\neres fruto del amor y belleza del universo\n\neres la materialización de mi deseo\n\neres TÚ, mi amor",
+    "'Me encanta verte, tenerte, abrazarte\nCuando estoy a un lado de ti\nTodo lo bueno de mí, florece, eres tú\nEse imán de una preciosa energía'\n-Carla Morrison",
+    "'-Bésame.\n-No-y luego sonrió-TÚ bésame a MÍ.\nPuse mi mano en su nuca. Lo jalé hacia mí.\nY lo besé.\nLo besé.Y lo besé. Y lo besé.\nY lo besé. Y él me seguía besando de vuelta.\n-Quisiera que estuviera lloviendo-dijo.\n-Yo no necesito la lluvía-dije-Te necesito a TÍ\nDibujó su nombre en mi espalda.\nYo dibujé mi nombre en la suya.'",
+    "Tu isla está tan llena de cosas, que ni los manuales se explican lo grande que es",
+    "Eres sexy, tierno, bonito, amable, un gran hombre\nEres divertido, inspirador, inteligente, el amor\n Te amo mi amorcito",
+    "Para nuestro futuro en conjunto,\n quiero que construyamos nuestros sueños JUNTOS,\n quiero acompañarte en todo lo que quieres para tu futuro, te quiero a mi lado en todos mis sueños,\n dame la mano y construyamos juntos cosas bellas como lo eres tú y lo soy yo",
+    "Es probable que, de hacerme caso, esto lo hayas visto un sábado\nasí que ayer y el lunes te besaré, MUCHO MUCHO MUCHO\nMUCHOOOOOOOOOOOOOOOOO",
+    "TÚ,\neres la palabra deseo,\neres un jardín que florece\neres mi camino favorito,\nel camino a casa,\nla luz del cielo que me llena de calor,\ncon quien quiero casarme <3",
+    "Al llegar al mundo\nNo me buscaste inmediatamente y algo\nDentro mío\nResentía que no hubieses llegado\nEn ese punto\nSin saberlo, te encontré\nFue la felicidad\nEso trajiste ante mí\nLo que eres, lo que siempre fuiste\nIrradiaste con tu ser el mío\nPor eso, hoy quiero agradecer\nEl llegar a mi vida para quedarte\nTE AMOOO <3\nayer, hoy, mañana y siempre",
+    "Amorcito, tenerte en mi vida, es un regalo más grande de lo que podrías pensar",
+    "I MISS U SO MUCHHH",
+    "Cada deseo, eres tú",
+    "Admirarte es mi profesión",
+    "Estar a tu lado hasta el final, ese es el objetivo",
+    "Eres mi mayor orgullo en este mundo",
+    "Felices 234 días mi amorcito",
+    "Feliz San Valentín corazón",
+    "Estar acostaditos los dos, abrazaditos con fuerza, nos amo, te amo",
+    "Holaaaa! ¿Cómo estás hombre más inteligente del mundooo?",
+    "¿Cómo está este hombre tan hermosoooo?",
+    "Eres alguien tan responsable, lo admiro, te admiro",
+    "'I finally found my angel\nHe fell into my life\nNo wings, no light, no halo\nOnly those sweet eyes\nI could die\nI'm holding on to my angel\nAngel'-Damiano David",
+    "'Don't stop eating my heart out, baby\nDon't stop giving me yours\nOh, my beautiful zombie darling\nThe only one I adore\nWe'll live on and on and on and on\nOn and on and on and on\nOh, my beautiful zombie baby\nI'm forever yours'-Damiano David",
+    "'You fell asleep in my car, I drove the whole time\nBut that's okay, I'll just avoid the holes so you sleep fine\nI'm driving here I sit, cursing my government\nFor not using my taxes to fill holes with more cement\n[...]\nHe's the tear in my heart\nI'm alive'-Twenty One Pilots",
+    "'Cuando me dormí, soñé contigo\nPero lo mejor es que estabas aquí\nCon la boca abierta durmiendo a pata suelta\nEra un buen sueño, pero prefiero estés aquí\n[...]\nY no tengo más nada\nSolo muchas ganas de pasarlo bien\nY mucha comida buena y ganas de hacerte feliz'-Gepe"
+];
+
+  const images = [
+    "1.jpg",
+    "2.jpeg",
+    "3.jpeg",
+    "4.jpeg",
+    "5.jpeg",
+    "6.jpeg",
+    "7.jpg",
+    "8.jpg",
+    "9.jpeg",
+    "10.jpg",
+    "11.jpeg",
+    "12.jpeg",
+    "13.jpg",
+    "14.jpg",
+    "15.jpg",
+    "16.jpg",
+    "17.jpg",
+    "18.jpeg",
+    "19.jpeg",
+    "20.jpeg",
+    "21.jpg",
+    "22.jpg",
+    "23.jpg",
+    "24.jpeg",
+    "25.jpeg",
+    "26.jpeg",
+    "27.jpeg",
+    "28.jpg"
+  ];
+
+  const phraseEl = document.getElementById("phrase");
+  const imageEl = document.getElementById("vibeImage");
+
+  // ESTADO INICIAL ESTÁ MOSTRANDO EL TEXTO
+  let showing = "text";
+  imageEl.style.display = "none";
+
+  function changeVibe() {
+    if (showing === "text") {
+      // ocultar el texto
+      phraseEl.style.display = "none";
+
+      // mostrar imagen
+      imageEl.src = images[Math.floor(Math.random() * images.length)];
+      imageEl.style.display = "block";
+
+      showing = "image";
+    } else {
+      // ocultar imagen
+      imageEl.style.display = "none";
+
+      // mostrar texto
+      phraseEl.textContent =
+        phrases[Math.floor(Math.random() * phrases.length)];
+      phraseEl.style.display = "block";
+
+      showing = "text";
+    }
+  }
+</script>
+
+</body>
+</html>
