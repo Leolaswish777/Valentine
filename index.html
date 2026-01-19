@@ -130,33 +130,34 @@
 
   // ESTADO INICIAL ESTÁ MOSTRANDO EL TEXTO
   let showing = "text";
-  imageEl.style.display = "none";
+  // Estado inicial: mostramos el texto de bienvenida y ocultamos la imagen desde el HTML
 let clickCount = 0;
 
-// Prepara una secuencia de 55 elementos: 28 imágenes + 27 frases intercaladas
+// Secuencia de frases e imágenes
 const sequence = [];
-for (let i = 0; i < 28; i++) {
+for (let i = 0; i < images.length; i++) {
   sequence.push({ type: "image", value: images[i] });
   if (i < phrases.length) {
     sequence.push({ type: "text", value: phrases[i] });
   }
 }
 
+// Función corregida
 function changeVibe() {
   if (clickCount < sequence.length) {
     const item = sequence[clickCount];
     if (item.type === "image") {
-      phraseEl.style.display = "none";
-      imageEl.src = item.value;
-      imageEl.style.display = "block";
+      phraseEl.style.display = "none";           // ocultamos el texto
+      imageEl.src = item.value;                  // cambiamos la imagen
+      imageEl.style.display = "block";           // mostramos la imagen
     } else {
-      imageEl.style.display = "none";
-      phraseEl.innerHTML = item.value; // ya con <br> dentro del texto
-      phraseEl.style.display = "block";
+      imageEl.style.display = "none";            // ocultamos la imagen
+      phraseEl.innerHTML = item.value;           // cambiamos el texto
+      phraseEl.style.display = "block";          // mostramos el texto
     }
     clickCount++;
   } else {
-    // Después de la primera ronda, ya es aleatorio
+    // Después de recorrer toda la secuencia, alterna aleatoriamente
     if (Math.random() < 0.5) {
       phraseEl.style.display = "none";
       imageEl.src = images[Math.floor(Math.random() * images.length)];
@@ -167,6 +168,7 @@ function changeVibe() {
       phraseEl.style.display = "block";
     }
   }
+}
 </script>
 
 </body>
