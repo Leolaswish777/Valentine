@@ -123,53 +123,46 @@
     "26.jpeg",
     "27.jpeg",
     "28.jpg"
-  ];
-
+  ]; 
   const phraseEl = document.getElementById("phrase");
-  const imageEl = document.getElementById("vibeImage");
+  const imageEl = document.getElementById("vibeImage"); 
+  let clickCount = 0; 
 
-  // ESTADO INICIAL ESTÁ MOSTRANDO EL TEXTO
-  let showing = "text";
-  // Estado inicial: mostramos el texto de bienvenida y ocultamos la imagen desde el HTML
-let clickCount = 0;
-
-// Secuencia de frases e imágenes
-const sequence = [];
-for (let i = 0; i < images.length; i++) {
-  sequence.push({ type: "image", value: images[i] });
-  if (i < phrases.length) {
-    sequence.push({ type: "text", value: phrases[i] });
-  }
-}
-
-// Función corregida
-function changeVibe() {
-  if (clickCount < sequence.length) {
-    const item = sequence[clickCount];
-    if (item.type === "image") {
-      phraseEl.style.display = "none";           // ocultamos el texto
-      imageEl.src = item.value;                  // cambiamos la imagen
-      imageEl.style.display = "block";           // mostramos la imagen
-    } else {
-      imageEl.style.display = "none";            // ocultamos la imagen
-      phraseEl.innerHTML = item.value;           // cambiamos el texto
-      phraseEl.style.display = "block";          // mostramos el texto
-    }
-    clickCount++;
-  } else {
-    // Después de recorrer toda la secuencia, alterna aleatoriamente
-    if (Math.random() < 0.5) {
-      phraseEl.style.display = "none";
-      imageEl.src = images[Math.floor(Math.random() * images.length)];
-      imageEl.style.display = "block";
-    } else {
-      imageEl.style.display = "none";
-      phraseEl.innerHTML = phrases[Math.floor(Math.random() * phrases.length)];
-      phraseEl.style.display = "block";
+  // Secuencia intercalada: imagen → texto → imagen → texto 
+  const sequence = [];
+  for (let i = 0; i < images.length; i++) {
+    sequence.push({ type: "image", value: images[i] });
+    if (i < phrases.length) {
+      sequence.push({ type: "text", value: phrases[i] });
     }
   }
-}
+
+  function changeVibe() { 
+    if (clickCount < sequence.length) { 
+      const item = sequence[clickCount]; 
+      if (item.type === "image") { 
+        phraseEl.style.display = "none"; 
+        imageEl.src = item.value;
+        imageEl.style.display = "block";
+      } else { 
+        imageEl.style.display = "none"; 
+        phraseEl.innerHTML = item.value; 
+        phraseEl.style.display = "block"; 
+      } 
+      clickCount++; 
+    } else {
+      // Después de la primera ronda: aleatorio entre texto e imagen
+      if (Math.random() < 0.5) { 
+        phraseEl.style.display = "none"; 
+        imageEl.src = images[Math.floor(Math.random() * images.length)]; 
+        imageEl.style.display = "block"; 
+      } else { 
+        imageEl.style.display = "none"; 
+        phraseEl.innerHTML = phrases[Math.floor(Math.random() * phrases.length)]; 
+        phraseEl.style.display = "block"; 
+      } 
+    } 
+  }
 </script>
-
 </body>
 </html>
